@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | Prime Business Solutions{% endblock %}
+
+{% block content %}
+
+<section class="section">
+    <h1>Administrator Dashboard</h1>
+    <p>Manage customer enquiries submitted through your website.</p>
+
+    <h2>Customer Enquiries</h2>
+
+    {% if enquiries %}
+        <div class="services-grid">
+            {% for enquiry in enquiries %}
+                <div class="service-card">
+                    <h3>{{ enquiry.subject }}</h3>
+
+                    <p><strong>Name:</strong> {{ enquiry.name }}</p>
+                    <p><strong>Email:</strong> {{ enquiry.email }}</p>
+
+                    <p><strong>Message:</strong></p>
+                    <p>{{ enquiry.message }}</p>
+
+                    <small>{{ enquiry.created_at }}</small>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No enquiries have been received yet.</p>
+    {% endif %}
+
+    <form method="POST" action="/admin/logout">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn">Log Out</button>
+    </form>
+</section>
+
+{% endblock %}

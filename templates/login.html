@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Login | Prime Business Solutions{% endblock %}
+
+{% block content %}
+
+<section class="section">
+    <h1>Administrator Login</h1>
+    <p>Sign in to manage business enquiries.</p>
+
+    <form method="POST" action="/admin/login">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <label>Administrator Password</label>
+        <input
+            type="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+        >
+
+        <button type="submit" class="btn">Sign In</button>
+    </form>
+</section>
+
+{% endblock %}
